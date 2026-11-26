@@ -1,0 +1,1182 @@
+{
+  "note": "Ground truth transcribed from invoices; store inferred from Bill-To (Riverside=BL01, Old Town=BL02). unit_cost derived.",
+  "invoices": [
+    {
+      "file": "CascadeBeverage_CBC-55190.pdf",
+      "kind": "text_pdf",
+      "supplier": "Cascade Beverage Co.",
+      "invoice_no": "CBC-55190",
+      "date": "2026-10-06",
+      "due": "2026-11-05",
+      "terms": "Net 30",
+      "po": "OT-2291",
+      "store": "BL02",
+      "lines": [
+        {
+          "item_code": "049000000443",
+          "description": "Cola 20oz 24pk",
+          "cases": 2,
+          "units_per_case": 24,
+          "case_cost": "30.00",
+          "line_total": "60.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.2500",
+          "match": "exact",
+          "pl_description": "Cola 20oz"
+        },
+        {
+          "item_code": "049000000634",
+          "description": "Diet Cola 20oz 24pk",
+          "cases": 1,
+          "units_per_case": 24,
+          "case_cost": "30.00",
+          "line_total": "30.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.2500",
+          "match": "exact",
+          "pl_description": "Diet Cola 20oz"
+        },
+        {
+          "item_code": "012000008177",
+          "description": "Iced Tea Lemon 18.5oz 12pk",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "16.20",
+          "line_total": "16.20",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.3500",
+          "match": "exact",
+          "pl_description": "Iced Tea Lemon 18.5oz"
+        },
+        {
+          "item_code": "070847000013",
+          "description": "Energy Drink 16oz 12pk",
+          "cases": 2,
+          "units_per_case": 12,
+          "case_cost": "22.80",
+          "line_total": "45.60",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.9000",
+          "match": "exact",
+          "pl_description": "Energy Drink 16oz"
+        },
+        {
+          "item_code": "078672000642",
+          "description": "Spring Water 1L 12pk",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "10.20",
+          "line_total": "10.20",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "0.8500",
+          "match": "exact",
+          "pl_description": "Spring Water 1L"
+        },
+        {
+          "item_code": "085123400111",
+          "description": "Sparkling Water 500ml 24pk",
+          "cases": 1,
+          "units_per_case": 24,
+          "case_cost": "21.60",
+          "line_total": "21.60",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "0.9000",
+          "match": "exact",
+          "pl_description": "Sparkling Water 500ml"
+        },
+        {
+          "item_code": "085612000303",
+          "description": "Kombucha Ginger 16oz 12pk",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "27.00",
+          "line_total": "27.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "2.2500",
+          "match": "exact",
+          "pl_description": "Kombucha Ginger 16oz"
+        },
+        {
+          "item_code": "080660001012",
+          "description": "Pale Ale 12oz 6pk (4/cs)",
+          "cases": 2,
+          "units_per_case": 4,
+          "case_cost": "26.00",
+          "line_total": "52.00",
+          "pack_raw": null,
+          "note": "units are 6-packs, 4 per case",
+          "unit_cost": "6.5000",
+          "match": "exact",
+          "pl_description": "Pale Ale 6pk 12oz"
+        },
+        {
+          "item_code": "080660002026",
+          "description": "Lager 12oz 6pk (4/cs)",
+          "cases": 1,
+          "units_per_case": 4,
+          "case_cost": "23.00",
+          "line_total": "23.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "5.7500",
+          "match": "exact",
+          "pl_description": "Lager 6pk 12oz"
+        },
+        {
+          "item_code": "085612000778",
+          "description": "Ginger Beer 12oz 24pk",
+          "cases": 1,
+          "units_per_case": 24,
+          "case_cost": "24.00",
+          "line_total": "24.00",
+          "pack_raw": null,
+          "note": "not in price list",
+          "unit_cost": "1.0000",
+          "match": "new",
+          "pl_description": null
+        }
+      ],
+      "fees": [
+        {
+          "name": "Container deposit 240 x 0.10",
+          "amount": "24.00"
+        }
+      ],
+      "discounts": [],
+      "subtotal": "309.60",
+      "total": "343.60"
+    },
+    {
+      "file": "GreenlineSupply_GHS-30418.jpg",
+      "kind": "photo_skewed_handwritten",
+      "supplier": "Greenline Household Supply",
+      "invoice_no": "GHS-30418",
+      "date": "2026-10-09",
+      "due": "2026-11-08",
+      "terms": "Net 30",
+      "po": "OT-2302",
+      "store": "BL02",
+      "lines": [
+        {
+          "item_code": "037000002017",
+          "description": "Paper Towels 2 Roll",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "36.00",
+          "line_total": "36.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "3.0000",
+          "match": "exact",
+          "pl_description": "Paper Towels 2 Roll"
+        },
+        {
+          "item_code": "037000004042",
+          "description": "Toilet Paper 4 Roll",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "39.60",
+          "line_total": "39.60",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "3.3000",
+          "match": "exact",
+          "pl_description": "Toilet Paper 4 Roll"
+        },
+        {
+          "item_code": "037000006169",
+          "description": "Dish Soap 16oz",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "27.00",
+          "line_total": "27.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "2.2500",
+          "match": "exact",
+          "pl_description": "Dish Soap 16oz"
+        },
+        {
+          "item_code": "037000008163",
+          "description": "Laundry Pods 16ct",
+          "cases": 1,
+          "units_per_case": 6,
+          "case_cost": "28.80",
+          "line_total": "28.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "4.8000",
+          "match": "exact",
+          "pl_description": "Laundry Pods 16ct"
+        },
+        {
+          "item_code": "037000013204",
+          "description": "Trash Bags 13gal 20ct",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "46.80",
+          "line_total": "46.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "3.9000",
+          "match": "exact",
+          "pl_description": "Trash Bags 13gal 20ct"
+        },
+        {
+          "item_code": "041333000046",
+          "description": "AA Batteries 4pk",
+          "cases": 3,
+          "units_per_case": 6,
+          "case_cost": "25.20",
+          "line_total": "100.80",
+          "pack_raw": null,
+          "note": "printed cases=4 struck through, handwritten 3, margin note '3 rec'd'; printed amount 100.80 = 4 x 25.20 and is included in printed subtotal/total. Received amount = 75.60",
+          "unit_cost": "4.2000",
+          "match": "exact",
+          "pl_description": "AA Batteries 4pk"
+        },
+        {
+          "item_code": "300450000248",
+          "description": "Pain Reliever 24ct",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "46.80",
+          "line_total": "46.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "3.9000",
+          "match": "exact",
+          "pl_description": "Pain Reliever 24ct"
+        },
+        {
+          "item_code": "035000004048",
+          "description": "Toothpaste 4oz",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "28.80",
+          "line_total": "28.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "2.4000",
+          "match": "exact",
+          "pl_description": "Toothpaste 4oz"
+        },
+        {
+          "item_code": "072140002022",
+          "description": "Hand Sanitizer 2oz",
+          "cases": 1,
+          "units_per_case": 24,
+          "case_cost": "26.40",
+          "line_total": "26.40",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.1000",
+          "match": "exact",
+          "pl_description": "Hand Sanitizer 2oz"
+        }
+      ],
+      "fees": [],
+      "discounts": [],
+      "subtotal": "381.00",
+      "total": "381.00",
+      "handwritten": {
+        "line_index": 5,
+        "printed_cases": 4,
+        "corrected_cases": 3,
+        "note": "3 rec'd",
+        "adjusted_line_total": "75.60",
+        "adjusted_total": "355.80"
+      }
+    },
+    {
+      "file": "HarborCoffee_HCR-24117.pdf",
+      "kind": "text_pdf",
+      "supplier": "Harbor Coffee Roasters",
+      "invoice_no": "HCR-24117",
+      "date": "2026-10-02",
+      "due": "2026-11-01",
+      "terms": "Net 30",
+      "po": "BL-PO-1182",
+      "store": "BL01",
+      "lines": [
+        {
+          "item_code": null,
+          "description": "Espresso Blend Whole Bean 5 lb",
+          "cases": 4,
+          "units_per_case": 1,
+          "case_cost": "62.50",
+          "line_total": "250.00",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "62.5000",
+          "top": [
+            [
+              0.53,
+              "200000001063",
+              "Espresso Double"
+            ],
+            [
+              0.43,
+              "085123400111",
+              "Sparkling Water 500ml"
+            ],
+            [
+              0.41,
+              "722240000151",
+              "Protein Bar Choc PB"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "House Drip Blend Whole Bean 5 lb",
+          "cases": 3,
+          "units_per_case": 1,
+          "case_cost": "54.00",
+          "line_total": "162.00",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "54.0000",
+          "top": [
+            [
+              0.39,
+              "072060002034",
+              "White Rice 2lb"
+            ],
+            [
+              0.38,
+              "085123400111",
+              "Sparkling Water 500ml"
+            ],
+            [
+              0.38,
+              "084656002168",
+              "Popcorn White Cheddar"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "Cold Brew Coarse Grind 5 lb",
+          "cases": 2,
+          "units_per_case": 1,
+          "case_cost": "58.00",
+          "line_total": "116.00",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "58.0000",
+          "top": [
+            [
+              0.54,
+              "200000001056",
+              "Cold Brew 16oz"
+            ],
+            [
+              0.39,
+              "722240000151",
+              "Protein Bar Choc PB"
+            ],
+            [
+              0.39,
+              "200000002022",
+              "Chocolate Croissant"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "Chai Concentrate 32 oz",
+          "cases": 2,
+          "units_per_case": 6,
+          "case_cost": "39.00",
+          "line_total": "78.00",
+          "pack_raw": "6/CS",
+          "note": null,
+          "unit_cost": "6.5000",
+          "top": [
+            [
+              0.65,
+              "200000001117",
+              "Chai Latte 12oz"
+            ],
+            [
+              0.53,
+              "200000001018",
+              "Drip Coffee 12oz"
+            ],
+            [
+              0.52,
+              "072060008159",
+              "Canned Tomatoes 28oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "Hot Cups 12 oz",
+          "cases": 1,
+          "units_per_case": 1000,
+          "case_cost": "86.00",
+          "line_total": "86.00",
+          "pack_raw": "1000/CS",
+          "note": null,
+          "unit_cost": "0.0860",
+          "top": [
+            [
+              0.58,
+              "051500042106",
+              "Honey 12oz"
+            ],
+            [
+              0.56,
+              "028400003070",
+              "Tortilla Chips 9oz"
+            ],
+            [
+              0.52,
+              "028400000123",
+              "Chips BBQ 2oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "Hot Cup Lids 12-16 oz",
+          "cases": 1,
+          "units_per_case": 1000,
+          "case_cost": "42.00",
+          "line_total": "42.00",
+          "pack_raw": "1000/CS",
+          "note": null,
+          "unit_cost": "0.0420",
+          "top": [
+            [
+              0.5,
+              "200000003050",
+              "Soup of the Day 12oz"
+            ],
+            [
+              0.47,
+              "028400003070",
+              "Tortilla Chips 9oz"
+            ],
+            [
+              0.47,
+              "076808001013",
+              "Spaghetti 16oz"
+            ]
+          ]
+        }
+      ],
+      "fees": [
+        {
+          "name": "Delivery",
+          "amount": "9.50"
+        }
+      ],
+      "discounts": [],
+      "subtotal": "734.00",
+      "total": "743.50"
+    },
+    {
+      "file": "PacificSnack_PSD-883201.pdf",
+      "kind": "text_pdf",
+      "supplier": "Pacific Snack Distributors",
+      "invoice_no": "PSD-883201",
+      "date": "2026-10-03",
+      "due": "2026-10-17",
+      "terms": "Net 14",
+      "po": null,
+      "store": "BL01",
+      "lines": [
+        {
+          "item_code": "028400000116",
+          "description": "CHIPS SEA SALT 2OZ",
+          "cases": 2,
+          "units_per_case": 24,
+          "case_cost": "26.40",
+          "line_total": "52.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.1000",
+          "match": "exact",
+          "pl_description": "Chips Sea Salt 2oz"
+        },
+        {
+          "item_code": "028400000123",
+          "description": "CHIPS BBQ 2OZ",
+          "cases": 2,
+          "units_per_case": 24,
+          "case_cost": "26.40",
+          "line_total": "52.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.1000",
+          "match": "exact",
+          "pl_description": "Chips BBQ 2oz"
+        },
+        {
+          "item_code": "028400003070",
+          "description": "TORTILLA CHIPS 9OZ",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "30.60",
+          "line_total": "30.60",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "2.5500",
+          "match": "exact",
+          "pl_description": "Tortilla Chips 9oz"
+        },
+        {
+          "item_code": "072056005124",
+          "description": "TRAIL MIX 6OZ",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "39.00",
+          "line_total": "39.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "3.2500",
+          "match": "exact",
+          "pl_description": "Trail Mix 6oz"
+        },
+        {
+          "item_code": "016000275263",
+          "description": "GRANOLA BAR OAT HONEY",
+          "cases": 2,
+          "units_per_case": 24,
+          "case_cost": "19.20",
+          "line_total": "38.40",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "0.8000",
+          "match": "exact",
+          "pl_description": "Granola Bar Oat Honey"
+        },
+        {
+          "item_code": "722240000151",
+          "description": "PROTEIN BAR CHOC PB",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "21.00",
+          "line_total": "21.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.7500",
+          "match": "exact",
+          "pl_description": "Protein Bar Choc PB"
+        },
+        {
+          "item_code": "034000000241",
+          "description": "MILK CHOC BAR 1.5OZ",
+          "cases": 2,
+          "units_per_case": 36,
+          "case_cost": "41.40",
+          "line_total": "82.80",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.1500",
+          "match": "exact",
+          "pl_description": "Milk Choc Bar 1.5oz"
+        },
+        {
+          "item_code": "085048001431",
+          "description": "DARK CHOC SEA SALT 3OZ",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "25.20",
+          "line_total": "25.20",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "2.1000",
+          "match": "exact",
+          "pl_description": "Dark Choc Sea Salt 3oz"
+        },
+        {
+          "item_code": "042000012157",
+          "description": "GUMMY BEARS 5OZ",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "21.60",
+          "line_total": "21.60",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.8000",
+          "match": "exact",
+          "pl_description": "Gummy Bears 5oz"
+        },
+        {
+          "item_code": "022000016348",
+          "description": "MINT GUM 15PC",
+          "cases": 1,
+          "units_per_case": 20,
+          "case_cost": "22.00",
+          "line_total": "22.00",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.1000",
+          "match": "exact",
+          "pl_description": "Mint Gum 15pc"
+        },
+        {
+          "item_code": "077975001189",
+          "description": "PRETZEL TWISTS 8OZ",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "23.40",
+          "line_total": "23.40",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "1.9500",
+          "match": "exact",
+          "pl_description": "Pretzel Twists 8oz"
+        },
+        {
+          "item_code": "084656002168",
+          "description": "POPCORN WHT CHEDDAR",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "25.20",
+          "line_total": "25.20",
+          "pack_raw": null,
+          "note": null,
+          "unit_cost": "2.1000",
+          "match": "exact",
+          "pl_description": "Popcorn White Cheddar"
+        }
+      ],
+      "fees": [
+        {
+          "name": "Delivery charge",
+          "amount": "4.95"
+        }
+      ],
+      "discounts": [
+        {
+          "name": "Promo allowance - fall snacks",
+          "amount": "-12.00"
+        }
+      ],
+      "subtotal": "434.80",
+      "total": "427.75"
+    },
+    {
+      "file": "SunriseBakery_SBW-1029.pdf",
+      "kind": "scanned_pdf_image_only",
+      "supplier": "Sunrise Bakery Wholesale",
+      "invoice_no": "SBW-1029",
+      "date": "2026-10-10",
+      "due": "2026-10-10",
+      "terms": "COD",
+      "po": null,
+      "store": "BL01",
+      "lines": [
+        {
+          "item_code": null,
+          "description": "CROIS BUTTER",
+          "cases": 24,
+          "units_per_case": 1,
+          "case_cost": "1.40",
+          "line_total": "33.60",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "1.4000",
+          "top": [
+            [
+              0.47,
+              "051500241301",
+              "Peanut Butter 16oz"
+            ],
+            [
+              0.44,
+              "200000001117",
+              "Chai Latte 12oz"
+            ],
+            [
+              0.44,
+              "078672000642",
+              "Spring Water 1L"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "CROIS CHOC",
+          "cases": 18,
+          "units_per_case": 1,
+          "case_cost": "1.65",
+          "line_total": "29.70",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "1.6500",
+          "top": [
+            [
+              0.62,
+              "200000002084",
+              "Cookie Choc Chip"
+            ],
+            [
+              0.55,
+              "722240000151",
+              "Protein Bar Choc PB"
+            ],
+            [
+              0.46,
+              "070420006081",
+              "Cream Cheese 8oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "MUFFIN BLUEB",
+          "cases": 18,
+          "units_per_case": 1,
+          "case_cost": "1.30",
+          "line_total": "23.40",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "1.3000",
+          "top": [
+            [
+              0.43,
+              "200000002060",
+              "Plain Bagel"
+            ],
+            [
+              0.43,
+              "200000002039",
+              "Blueberry Muffin"
+            ],
+            [
+              0.4,
+              "072140000011",
+              "Lip Balm"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "CINN ROLL LG",
+          "cases": 12,
+          "units_per_case": 1,
+          "case_cost": "1.70",
+          "line_total": "20.40",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "1.7000",
+          "top": [
+            [
+              0.72,
+              "200000002046",
+              "Cinnamon Roll"
+            ],
+            [
+              0.46,
+              "200000040116",
+              "Bananas per lb"
+            ],
+            [
+              0.4,
+              "300450000248",
+              "Pain Reliever 24ct"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "BAGEL PLN",
+          "cases": 24,
+          "units_per_case": 1,
+          "case_cost": "0.55",
+          "line_total": "13.20",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "0.5500",
+          "top": [
+            [
+              0.5,
+              "200000002060",
+              "Plain Bagel"
+            ],
+            [
+              0.45,
+              "381370000303",
+              "Bandages 30ct"
+            ],
+            [
+              0.43,
+              "200000040116",
+              "Bananas per lb"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "BAGEL EVRY",
+          "cases": 24,
+          "units_per_case": 1,
+          "case_cost": "0.60",
+          "line_total": "14.40",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "0.6000",
+          "top": [
+            [
+              0.48,
+              "200000002060",
+              "Plain Bagel"
+            ],
+            [
+              0.43,
+              "381370000303",
+              "Bandages 30ct"
+            ],
+            [
+              0.43,
+              "200000090012",
+              "Paper Bag Fee"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "SOURDOUGH LF",
+          "cases": 10,
+          "units_per_case": 1,
+          "case_cost": "2.75",
+          "line_total": "27.50",
+          "pack_raw": "EA",
+          "note": null,
+          "unit_cost": "2.7500",
+          "top": [
+            [
+              0.92,
+              "200000004019",
+              "Sourdough Loaf"
+            ],
+            [
+              0.44,
+              "200000001063",
+              "Espresso Double"
+            ],
+            [
+              0.38,
+              "200000003074",
+              "Yogurt Parfait"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "BAN BREAD LOAF 10SL",
+          "cases": 3,
+          "units_per_case": 10,
+          "case_cost": "11.50",
+          "line_total": "34.50",
+          "pack_raw": "10/CS",
+          "note": null,
+          "unit_cost": "1.1500",
+          "top": [
+            [
+              0.65,
+              "200000002053",
+              "Banana Bread Slice"
+            ],
+            [
+              0.47,
+              "300450001108",
+              "Allergy Relief 10ct"
+            ],
+            [
+              0.46,
+              "030000010327",
+              "Rolled Oats 18oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "COOKIE CC 1DZ",
+          "cases": 4,
+          "units_per_case": 12,
+          "case_cost": "9.00",
+          "line_total": "36.00",
+          "pack_raw": "12/CS",
+          "note": null,
+          "unit_cost": "0.7500",
+          "top": [
+            [
+              0.69,
+              "200000002084",
+              "Cookie Choc Chip"
+            ],
+            [
+              0.47,
+              "048500010723",
+              "Orange Juice 12oz"
+            ],
+            [
+              0.45,
+              "034000000241",
+              "Milk Choc Bar 1.5oz"
+            ]
+          ]
+        }
+      ],
+      "fees": [],
+      "discounts": [],
+      "subtotal": "232.70",
+      "total": "232.70"
+    },
+    {
+      "file": "ValleyFreshDairy_VFD-7741.jpg",
+      "kind": "photo_skewed",
+      "supplier": "Valley Fresh Dairy",
+      "invoice_no": "VFD-7741",
+      "date": "2026-10-07",
+      "due": "2026-10-21",
+      "terms": "NET 14",
+      "po": null,
+      "store": "BL01",
+      "lines": [
+        {
+          "item_code": null,
+          "description": "WHL MILK 1/2G",
+          "cases": 2,
+          "units_per_case": 9,
+          "case_cost": "20.25",
+          "line_total": "40.50",
+          "pack_raw": "9/CS",
+          "note": null,
+          "unit_cost": "2.2500",
+          "top": [
+            [
+              0.59,
+              "070420000645",
+              "Whole Milk Half Gallon"
+            ],
+            [
+              0.48,
+              "080660001012",
+              "Pale Ale 6pk 12oz"
+            ],
+            [
+              0.48,
+              "190111000065",
+              "Oat Milk 64oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "2% MILK 1/2G",
+          "cases": 1,
+          "units_per_case": 9,
+          "case_cost": "19.80",
+          "line_total": "19.80",
+          "pack_raw": "9/CS",
+          "note": null,
+          "unit_cost": "2.2000",
+          "top": [
+            [
+              0.57,
+              "070420000652",
+              "2% Milk Half Gallon"
+            ],
+            [
+              0.52,
+              "190111000065",
+              "Oat Milk 64oz"
+            ],
+            [
+              0.44,
+              "080660001012",
+              "Pale Ale 6pk 12oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "OAT MLK 64Z",
+          "cases": 1,
+          "units_per_case": 6,
+          "case_cost": "19.50",
+          "line_total": "19.50",
+          "pack_raw": "6/CS",
+          "note": null,
+          "unit_cost": "3.2500",
+          "top": [
+            [
+              0.92,
+              "190111000065",
+              "Oat Milk 64oz"
+            ],
+            [
+              0.52,
+              "080660004044",
+              "IPA 4pk 16oz"
+            ],
+            [
+              0.5,
+              "072056005124",
+              "Trail Mix 6oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "EGGS LG DZ",
+          "cases": 2,
+          "units_per_case": 15,
+          "case_cost": "40.50",
+          "line_total": "81.00",
+          "pack_raw": "15/CS",
+          "note": null,
+          "unit_cost": "2.7000",
+          "top": [
+            [
+              0.54,
+              "070420001123",
+              "Large Eggs Dozen"
+            ],
+            [
+              0.42,
+              "049000000634",
+              "Diet Cola 20oz"
+            ],
+            [
+              0.38,
+              "200000003029",
+              "Veggie Wrap"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "GRK YOG PLN 32Z",
+          "cases": 1,
+          "units_per_case": 6,
+          "case_cost": "23.10",
+          "line_total": "23.10",
+          "pack_raw": "6/CS",
+          "note": null,
+          "unit_cost": "3.8500",
+          "top": [
+            [
+              0.79,
+              "070420003202",
+              "Greek Yogurt Plain 32oz"
+            ],
+            [
+              0.49,
+              "085048001431",
+              "Dark Choc Sea Salt 3oz"
+            ],
+            [
+              0.41,
+              "080660002026",
+              "Lager 6pk 12oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "CHED BLK 8Z",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "33.60",
+          "line_total": "33.60",
+          "pack_raw": "12/CS",
+          "note": null,
+          "unit_cost": "2.8000",
+          "top": [
+            [
+              0.79,
+              "070420004087",
+              "Cheddar Block 8oz"
+            ],
+            [
+              0.52,
+              "012000008177",
+              "Iced Tea Lemon 18.5oz"
+            ],
+            [
+              0.5,
+              "028400000123",
+              "Chips BBQ 2oz"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "BUTTER SLTD 1#",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "39.60",
+          "line_total": "39.60",
+          "pack_raw": "12/CS",
+          "note": null,
+          "unit_cost": "3.3000",
+          "top": [
+            [
+              0.87,
+              "070420005169",
+              "Butter Salted 1lb"
+            ],
+            [
+              0.62,
+              "200000002015",
+              "Butter Croissant"
+            ],
+            [
+              0.52,
+              "200000090029",
+              "Bottle Deposit"
+            ]
+          ]
+        },
+        {
+          "item_code": null,
+          "description": "CRM CHS 8Z",
+          "cases": 1,
+          "units_per_case": 12,
+          "case_cost": "22.20",
+          "line_total": "22.20",
+          "pack_raw": "12/CS",
+          "note": null,
+          "unit_cost": "1.8500",
+          "top": [
+            [
+              0.77,
+              "070420006081",
+              "Cream Cheese 8oz"
+            ],
+            [
+              0.5,
+              "028400003070",
+              "Tortilla Chips 9oz"
+            ],
+            [
+              0.46,
+              "030000010327",
+              "Rolled Oats 18oz"
+            ]
+          ]
+        }
+      ],
+      "fees": [],
+      "discounts": [],
+      "subtotal": "279.30",
+      "total": "279.30"
+    }
+  ]
+}

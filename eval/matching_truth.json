@@ -1,0 +1,9 @@
+{
+ "note": "Expected price-list code for invoice lines that print no item code (null = a new item that is not in the price list). Defined by reading the price list; Harbor lines are supplies/beans, not retail items.",
+ "SunriseBakery_SBW-1029.pdf": {"CROIS BUTTER": "200000002015", "CROIS CHOC": "200000002022", "MUFFIN BLUEB": "200000002039", "CINN ROLL LG": "200000002046",
+   "BAGEL PLN": "200000002060", "BAGEL EVRY": "200000002077", "SOURDOUGH LF": "200000004019", "BAN BREAD LOAF 10SL": "200000002053", "COOKIE CC 1DZ": "200000002084"},
+ "ValleyFreshDairy_VFD-7741.jpg": {"WHL MILK 1/2G": "070420000645", "2% MILK 1/2G": "070420000652", "OAT MLK 64Z": "190111000065", "EGGS LG DZ": "070420001123",
+   "GRK YOG PLN 32Z": "070420003202", "CHED BLK 8Z": "070420004087", "BUTTER SLTD 1#": "070420005169", "CRM CHS 8Z": "070420006081"},
+ "HarborCoffee_HCR-24117.pdf": {"Espresso Blend Whole Bean 5 lb": null, "House Drip Blend Whole Bean 5 lb": null, "Cold Brew Coarse Grind 5 lb": null,
+   "Chai Concentrate 32 oz": null, "Hot Cups 12 oz": null, "Hot Cup Lids 12-16 oz": null}
+}

@@ -1,0 +1,13 @@
+# Technical summary
+
+**What it is.** A platform for two stores that integrates with each store's file-only hub: it imports transaction logs exactly once, shows the day live, reconciles the money against the hub's own summaries, manages prices centrally and sends them as change files, and uses AI for invoice capture and a daily loss-prevention note. A separate simulator plays the hubs.
+
+**Architecture.** `simulator/` (standard library only) writes `outbox/` and reads `inbox/` -> `app/watcher.py` polls the outbox -> `app/importer.py` (parser registry, v2 XML and v3 JSON into one model) -> PostgreSQL -> FastAPI -> React app. Polling with a persisted ledger beats OS file events: it works on network shares, and catching up after downtime needs no special code. The simulator shares no code with the platform, so a real hub can replace it unchanged.
+
+**Reliability.** Transactions are keyed `(store, seq)` and files `(name, sha256)`; one database transaction per file; damaged files are quarantined, with their complete transactions salvaged and flagged; unknown devices, departments, items and accounts are kept and flagged; outbox files are only read. Change files are claimed atomically, written `.tmp` then renamed, with a persisted change id, so a retry or crash cannot apply a change twice. Proven live: the platform was killed mid-replay, the hub wrote 166 more files, and on restart it caught up to all 287 files and 5,133 transactions with 0 duplicates.
+
+**AI approach.** A model reads and words; code calculates. Invoices (5A): a vision model returns a validated schema, then code checks every total and computes unit cost, matches lines (exact code, else scored description match with top candidates), and a person reviews before saving. Loss prevention (5C): rules detect and link every finding to its transactions; a model may only rank and word them, and its numbers are checked. Details and failure handling: `docs/AI_DESIGN.md`. **Limit:** no API key was available, so live Claude and Gemini calls are tested against fake transports only; the offline reader handles the three text PDFs, not the photos and scan.
+
+**Hardest problem.** Telling a counting error from a defect in the hub's own summary from missing data; the package has all three. Every figure is recomputed independently, the hub's summary is checked against itself, differences are explained with evidence (a voided line counted as a sale, a gift card load booked as a department sale), and "Review required" is used only when transactions are provably missing.
+
+**Next.** Run the evaluation with a real vision key; supplier alias memory; versioned re-sent summaries; login and per-store roles; ask-your-stores (5B); Docker Compose; CSV export.
