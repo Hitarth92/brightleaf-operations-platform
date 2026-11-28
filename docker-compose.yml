@@ -1,0 +1,51 @@
+# One command: docker compose up --build   ->  http://localhost:8100
+# Expects the provided data package next to this folder (../data_package); override with DATA_PACKAGE=/path.
+# AI settings are read from .env if present (AI_PROVIDER, GEMINI_API_KEY, ANTHROPIC_API_KEY); defaults to the offline reader.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: brightleaf
+      POSTGRES_PASSWORD: brightleaf
+      POSTGRES_DB: brightleaf
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brightleaf"]
+      interval: 3s
+      retries: 20
+
+  platform:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://brightleaf:brightleaf@db:5432/brightleaf
+      HUB_OUTBOX: /hub/outbox
+      HUB_INBOX: /hub/inbox
+      MASTER_DIR: /data/master
+      BUSINESS_ACCOUNTS_CSV: /data/business_accounts.csv
+      INVOICES_DIR: /data/invoices
+      UPLOAD_DIR: /uploads
+    ports: ["8100:8100"]
+    volumes:
+      - hub:/hub
+      - uploads:/uploads
+      - ${DATA_PACKAGE:-../data_package}:/data:ro
+
+  # The hub simulator is separate: it keeps running if the platform is stopped (docker compose stop platform).
+  simulator:
+    build: .
+    command: >
+      python simulator/hub_sim.py run --source /data/outbox --outbox /hub/outbox --inbox /hub/inbox
+      --state /hub/sim_state.json --log /hub/simulator.log --day-seconds ${DAY_SECONDS:-20}
+    volumes:
+      - hub:/hub
+      - ${DATA_PACKAGE:-../data_package}:/data:ro
+
+volumes:
+  dbdata:
+  hub:
+  uploads:
