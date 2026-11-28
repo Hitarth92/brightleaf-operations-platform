@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 import re
 from datetime import date, datetime
-from decimal import Decimal, ROUND_HALF_UP, ROUND_FLOOR, InvalidOperation
+from decimal import Decimal, ROUND_HALF_UP, ROUND_FLOOR
 from pathlib import Path
 from xml.sax.saxutils import quoteattr
 

@@ -11,7 +11,6 @@ from pathlib import Path
 from . import config
 from .importer import Importer, Result
 from .parsers import registry
-from .money import ParseError
 
 log = logging.getLogger("watcher")
 SKIP_SUFFIX = (".tmp", ".part", ".swp")

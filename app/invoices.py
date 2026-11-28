@@ -14,7 +14,6 @@ from .ai import providers
 from .ai.match import match_line
 from .ai.schema import InvoiceIn
 from .ai.validate import Issue, num, totals, unit_cost, validate
-from .money import q2
 
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
 EMPTY = {"supplier": "", "invoice_no": "", "date": "", "terms": None, "bill_to": None, "lines": [], "fees": [], "discounts": [], "printed_subtotal": None, "printed_total": ""}

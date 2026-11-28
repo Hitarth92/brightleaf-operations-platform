@@ -3,7 +3,6 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from decimal import Decimal
 
 from ..model import Batch, CashDrop, GiftLoad, Line, TaxLine, Tender, Totals, Txn, norm_dept
 from ..money import ParseError, dec, money, q2
