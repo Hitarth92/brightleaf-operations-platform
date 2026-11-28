@@ -9,7 +9,6 @@ Any breach -> the code-written text for those findings is used instead and the r
 from __future__ import annotations
 import json
 import re
-from dataclasses import asdict
 
 from pydantic import BaseModel, ValidationError
 
@@ -103,7 +102,7 @@ def get_summarizer(name: str | None = None):
     if name == "anthropic" and os.environ.get("ANTHROPIC_API_KEY"):
         return LLMSummarizer("anthropic", os.environ["ANTHROPIC_API_KEY"], os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
     if name == "gemini" and os.environ.get("GEMINI_API_KEY"):
-        return LLMSummarizer("gemini", os.environ["GEMINI_API_KEY"], os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"))
+        return LLMSummarizer("gemini", os.environ["GEMINI_API_KEY"], os.environ.get("GEMINI_MODEL", "gemini-3.5-flash"))
     return None
 
 

@@ -12,6 +12,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.request
 import urllib.error
 from datetime import datetime
@@ -27,15 +28,24 @@ class ProviderError(Exception):
     """The provider call failed (network, quota, malformed reply)."""
 
 
-def _http_json(url: str, headers: dict, body: dict, timeout: int = 120) -> dict:
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"content-type": "application/json", **headers}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise ProviderError(f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}")
-    except (urllib.error.URLError, TimeoutError) as e:
-        raise ProviderError(f"network error: {e}")
+def _http_json(url: str, headers: dict, body: dict, timeout: int = 120, attempts: int = 3) -> dict:
+    """POST JSON. Temporary provider errors (429, 500, 502, 503, 504, network) are retried with a short back-off."""
+    data = json.dumps(body).encode()
+    for n in range(1, attempts + 1):
+        req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", **headers}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and n < attempts:
+                time.sleep(2 ** n)
+                continue
+            raise ProviderError(f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if n < attempts:
+                time.sleep(2 ** n)
+                continue
+            raise ProviderError(f"network error: {e}")
 
 
 class Provider:
@@ -77,7 +87,7 @@ class GeminiProvider(Provider):
 
     def __init__(self, key: str | None = None, model: str | None = None, transport=_http_json):
         self.key = key or os.environ.get("GEMINI_API_KEY")
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
         self.transport = transport
         if not self.key:
             raise ProviderUnavailable("GEMINI_API_KEY is not set")

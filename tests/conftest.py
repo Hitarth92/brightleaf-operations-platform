@@ -13,6 +13,7 @@ import tempfile
 _tmp = tempfile.mkdtemp(prefix="brightleaf-test-hub-")      # tests never watch (or write to) the live hub folders
 os.environ["HUB_OUTBOX"] = os.path.join(_tmp, "outbox")
 os.environ["HUB_INBOX"] = os.path.join(_tmp, "inbox")
+os.environ["AI_PROVIDER"] = "local"            # tests never call a live AI service, whatever .env says
 os.environ["UPLOAD_DIR"] = os.path.join(_tmp, "uploads")
 
 import glob

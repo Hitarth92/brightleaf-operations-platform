@@ -1,0 +1,91 @@
+{
+  "provider": "gemini",
+  "extracted_invoices": 6,
+  "total_invoices": 6,
+  "field_accuracy_all_fields": "348/348",
+  "field_accuracy_pct": 100.0,
+  "fields": {
+    "date": "6/6",
+    "invoice_no": "6/6",
+    "line.case_cost": "54/54",
+    "line.cases": "54/54",
+    "line.description": "54/54",
+    "line.item_code": "54/54",
+    "line.line_total": "54/54",
+    "line.units_per_case": "54/54",
+    "printed_total": "6/6",
+    "supplier": "6/6"
+  },
+  "validators_caught_planted_errors": {
+    "CascadeBeverage_CBC-55190.pdf": true,
+    "GreenlineSupply_GHS-30418.jpg": true
+  },
+  "clean_invoices_without_false_errors": {
+    "HarborCoffee_HCR-24117.pdf": true,
+    "PacificSnack_PSD-883201.pdf": true,
+    "SunriseBakery_SBW-1029.pdf": true,
+    "ValleyFreshDairy_VFD-7741.jpg": true
+  },
+  "matching": {
+    "retail_lines_top1_correct": 17,
+    "auto_accepted": 13,
+    "auto_accepted_correct": 13,
+    "new_items": 6,
+    "new_items_detected": 6
+  },
+  "not_extracted": [],
+  "per_invoice": [
+    {
+      "file": "CascadeBeverage_CBC-55190.pdf",
+      "extracted": true,
+      "fields_correct": 64,
+      "fields_total": 64,
+      "line_count_ok": true,
+      "validation_errors": [
+        "INVOICE_TOTAL"
+      ]
+    },
+    {
+      "file": "GreenlineSupply_GHS-30418.jpg",
+      "extracted": true,
+      "fields_correct": 58,
+      "fields_total": 58,
+      "line_count_ok": true,
+      "validation_errors": [
+        "LINE_TOTAL"
+      ]
+    },
+    {
+      "file": "HarborCoffee_HCR-24117.pdf",
+      "extracted": true,
+      "fields_correct": 40,
+      "fields_total": 40,
+      "line_count_ok": true,
+      "validation_errors": []
+    },
+    {
+      "file": "PacificSnack_PSD-883201.pdf",
+      "extracted": true,
+      "fields_correct": 76,
+      "fields_total": 76,
+      "line_count_ok": true,
+      "validation_errors": []
+    },
+    {
+      "file": "SunriseBakery_SBW-1029.pdf",
+      "extracted": true,
+      "fields_correct": 58,
+      "fields_total": 58,
+      "line_count_ok": true,
+      "validation_errors": []
+    },
+    {
+      "file": "ValleyFreshDairy_VFD-7741.jpg",
+      "extracted": true,
+      "fields_correct": 52,
+      "fields_total": 52,
+      "line_count_ok": true,
+      "validation_errors": []
+    }
+  ]
+}
