@@ -22,3 +22,6 @@ export const rowProps = (open: () => void) => ({
   className: "click", tabIndex: 0, onClick: open,
   onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } },
 });
+
+/** A thin one-hue bar for a share of a whole. Decorative: the figure beside it carries the value. */
+export const Meter = ({ pct }: { pct: number }) => <div className="meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} /></div>;

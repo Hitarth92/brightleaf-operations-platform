@@ -39,7 +39,7 @@ export default function Transactions({ initial }: { initial?: { store: string; s
     </div>
     <State loading={loading && !data} error={error} empty={!!data && data.rows.length === 0} emptyText="No transactions match these filters. Clear one to widen the search.">{data && <>
       <div className="muted mb">{num(data.total)} transaction(s)</div>
-      <div className="scroll"><table><thead><tr><th>Store</th><th>Seq</th><th>Time</th><th>Type</th><th>Register</th><th>Staff</th><th>Tender</th><th className="r">Net</th><th className="r">Total</th></tr></thead>
+      <div className="scroll tall"><table><thead><tr><th>Store</th><th>Seq</th><th>Time</th><th>Type</th><th>Register</th><th>Staff</th><th>Tender</th><th className="r">Net</th><th className="r">Total</th></tr></thead>
         <tbody>{data.rows.map((t: any) => <tr key={t.store_id + t.seq} {...rowProps(() => setOpen({ store: t.store_id, seq: t.seq }))}>
           <td>{t.store_id}</td><td className="mono">{t.seq}</td><td>{String(t.started_local).replace("T", " ").slice(0, 16)}</td><td>{t.txn_type}{t.status === "CANCELLED" && <> <Badge kind="warn">cancelled</Badge></>}{t.is_flagged && <> <Badge kind="warn">flag</Badge></>}</td>
           <td>{t.device_id}</td><td>{t.staff_id}</td><td>{t.tenders}</td><td className="r">{money(t.net)}</td><td className="r">{money(t.grand_total)}</td></tr>)}</tbody></table></div>

@@ -1,4 +1,4 @@
-import { money, useFetch, useLive } from "./api";
+import { useFetch, useLive } from "./api";
 import { Badge, Card, State, statusKind } from "./ui";
 
 export default function LossPrevention({ store, date, openTxn }: { store: string; date: string; openTxn: (s: string, q: number) => void }) {
