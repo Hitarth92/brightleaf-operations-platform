@@ -9,7 +9,7 @@ Integrates with each store's file-only in-store hub (`outbox/` and `inbox/` fold
 | `web/` | React + TypeScript web app (Vite, Recharts) |
 | `migrations/` | SQL migrations (applied automatically at startup) |
 | `eval/` | Invoice extraction evaluation: ground truth, matching truth, results |
-| `tests/` | 75 automated tests (parsers, idempotency, reconciliation, simulator, price loop, invoices, loss prevention) |
+| `tests/` | 75 automated tests plus 24 browser tests (parsers, idempotency, reconciliation, simulator, price loop, invoices, loss prevention) |
 | `docs/` | ER diagram, duplicate-detection note, reconciliation rules, AI design, technical summary, demo script, OpenAPI |
 
 Read first: [`docs/TECHNICAL_SUMMARY.md`](docs/TECHNICAL_SUMMARY.md). Demo script: [`docs/DEMO.md`](docs/DEMO.md).
@@ -51,6 +51,13 @@ Port 8100 is only a default; use any free port.
 .venv/bin/python scripts/restart_demo.py     # kills the platform mid-replay, restarts it, proves catch-up with no duplicates (self-contained, ~2 min)
 ```
 
+### One-command start (Docker Compose)
+```bash
+cp .env.example .env            # optional: only needed to set AI_PROVIDER / API keys
+docker compose up --build       # http://localhost:8100
+```
+Starts PostgreSQL, the platform (API + web app) and the hub simulator as three services sharing a `hub` volume. The data package is mounted read-only from `../data_package` (override with `DATA_PACKAGE=/path`); `DAY_SECONDS` sets the replay speed (default 20 s per business day). To show catch-up: `docker compose stop platform`, wait, `docker compose start platform`. Re-emit or damage a file: `docker compose exec simulator python simulator/hub_sim.py reemit TLOG_BL01_000040.xml`. The image builds and the platform imports the replayed files when run in containers (checked with podman); `docker compose` itself has not been run on this machine.
+
 ## AI configuration
 All settings come from environment variables (see `.env.example`); no key is committed.
 
@@ -68,6 +75,18 @@ The model is used only to read text (invoices) and to word findings (loss preven
 ```
 Tests run in their own PostgreSQL schema (`brightleaf_test`) with a temporary hub folder, so they never touch live data or the live folders.
 
+### Browser (end-to-end) tests
+```bash
+cd web && npm install && npm run e2e       # 24 tests in real Chrome, about 2 minutes
+```
+Playwright starts its own throwaway stack (`scripts/e2e_stack.py`: separate database schema `e2e_stack`, separate hub folders under `runtime/e2e`, a simulator replaying the whole package, platform on port 8120, offline AI reader), waits for all 287 files to import, runs, then stops it. It never touches your live database or hub folders, so it is safe to run while the app is running on port 8100. Needs Google Chrome (`channel: "chrome"` in `web/playwright.config.ts`; change it to use Playwright's own Chromium after `npx playwright install chromium`). Covered: dashboard widgets and store switching, watch list to transaction detail, transaction filters and search, reconciliation (voided line, gift card booked as a sale, hub total off by 10.00, clean day), bulk price change preview to Applied, a rejected change fixed and re-sent and never applied twice, invoice extract/correct/save/margins, quarantine and duplicate-file handling, loss-prevention evidence links, tablet layout (no horizontal scroll), error and empty states. HTML report: `npx playwright show-report`.
+
+### Colour contrast
+```bash
+cd web && npm run contrast        # reads the tokens in src/styles.css; fails below 4.5:1 for text, 3:1 for chart marks
+```
+Checks every text/background pair in light and dark mode (body, muted, brand, status colours, button text, the chart colour). The chart colour was also run through the dataviz palette validator (light `#1f7a4d`, dark `#35b27a`). Status badges carry an icon as well as colour.
+
 ## Assumptions
 - **Store from invoice**: Riverside = BL01 and Old Town = BL02, taken from the Bill-To block; the reviewer can change it.
 - **Prices are per store** (two items differ between the stores); the imported price list is the baseline and earlier ACKs are not replayed on top of it.
@@ -78,8 +97,8 @@ Tests run in their own PostgreSQL schema (`brightleaf_test`) with a temporary hu
 - A change id is `CHG-<today's date>-<n>` per store, allocated in the database before the file is written.
 
 ## Known limitations (honest list)
-- **No live AI calls were made.** No API key was available. The Claude and Gemini adapters are tested against fake HTTP transports (request shape, schema validation, retry, fallback) but not against the real services. The photos and the scanned PDF are therefore **not extracted** by the default provider (3 of 6 invoices; see `eval/results_local.md`). The handwritten Greenline correction and the Cascade total error are caught by the validators regardless (shown with the ground truth in `eval/results_fixture.md`).
-- **Ask-your-stores (5B) is not built**; 5C was chosen. Bonus features not built: login and roles, Docker Compose, CSV/Excel export, monthly margin view, new-item suggestions. Automated tests were built.
+- **AI was run live with Gemini (`gemini-3.5-flash`) on 2026-11-28**: all 6 invoices extracted, 348/348 fields correct (`eval/results_gemini.md`), and the 5C summary was generated and checked (rules found 16 voids, 8 no-sales, 2 cancelled drops, 3 cancelled sales for BL01 staff 204 on 2026-10-11; the model ranked and worded them, every statement links to its transactions). Only 6 invoices, one run: this shows the pipeline works, not a general accuracy figure. The Anthropic adapter is only tested against fake HTTP. Without a key the platform falls back to the offline reader (3 of 6 invoices: `eval/results_local.md`) and to a rules-written summary. Gemini returned temporary 503s on some models during testing, so provider calls retry with back-off.
+- **Ask-your-stores (5B) is not built**; 5C was chosen. Bonus features chosen: automated tests and Docker Compose. Not built: login and roles, CSV/Excel export, monthly margin view, new-item suggestions.
 - A re-sent hub *summary* with different content is ignored (the first is kept) rather than versioned.
 - The dashboard's hour buckets use the start time of a transaction; one that spans an hour boundary counts in the hour it started.
 - The simulator polls the inbox every second (the real hub polls every 30 s).
