@@ -36,8 +36,16 @@ erDiagram
   change_requests ||--o{ change_items : contains
   change_requests ||--o| change_requests : "supersedes (fix and re-send)"
   purchases ||--o{ purchase_lines : contains
+  app_users ||--o{ app_sessions : "signed in as"
   invoice_drafts }o--o| purchases : "saved as"
 
+  app_users { text username PK
+    text role "owner manager staff"
+    text_array stores "store access; owners see all"
+    text password_hash "scrypt, salted" }
+  app_sessions { text token_hash PK "sha256 of the cookie token"
+    text username FK
+    timestamptz expires_at }
   transactions { text store_id PK
     bigint seq PK
     date business_date

@@ -193,9 +193,53 @@ test.describe("accounts and invoices", () => {
   });
 });
 
+test.describe("ask, margins, export, new items", () => {
+  test("ask your stores: answer comes with the query and result table; unanswerable is declined", async ({ page }) => {
+    await page.goto("/#ask");
+    await page.getByLabel("Your question").fill("Which staff member had the most voids in October?");
+    await page.locator("#main").getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(page.getByRole("status").first()).toContainText(/Tom Becker .*43/);
+    await expect(page.getByRole("heading", { name: "Result table" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Query used" })).toBeVisible();
+    await page.getByLabel("Your question").fill("What is the weather in Riverside?");
+    await page.locator("#main").getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "I can't answer that" })).toBeVisible();
+  });
+  test("ask: week-over-week bakery example", async ({ page }) => {
+    await page.goto("/#ask");
+    await page.getByRole("button", { name: /bakery sales do this week/ }).click();
+    await expect(page.getByRole("status").first()).toContainText(/Bakery sales .* versus /);
+  });
+  test("monthly margin page shows departments with coverage", async ({ page }) => {
+    await page.goto("/#margins");
+    await expect(page.getByRole("heading", { name: "Gross margin by department" })).toBeVisible();
+    await expect(page.locator("tbody tr").first()).toBeVisible();
+    await expect(page.getByText(/Margin is computed only on items that have an invoice cost/)).toBeVisible();
+  });
+  test("reconciliation can be exported as CSV", async ({ page }) => {
+    await pick(page, "reconciliation", GIFT_DAY.store, GIFT_DAY.date);
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Export CSV" }).click()]);
+    expect(dl.suggestedFilename()).toBe(`reconciliation_${GIFT_DAY.store}_${GIFT_DAY.date}.csv`);
+  });
+  test("invoice: suggest details for a new item and create an add-item draft", async ({ page }) => {
+    await page.goto("/#invoices");
+    await page.getByLabel("Sample invoice").selectOption({ label: "CascadeBeverage_CBC-55190.pdf" });
+    await expect(page.getByRole("heading", { name: "CascadeBeverage_CBC-55190.pdf" })).toBeVisible({ timeout: 30_000 });
+    const store = page.getByLabel("Store");
+    if (!(await store.inputValue())) await store.selectOption("BL01");
+    await page.getByRole("button", { name: "Re-check my edits" }).click();
+    await page.getByRole("button", { name: "Suggest details for new items" }).click();
+    const row = page.locator("tr", { hasText: /ginger/i }).filter({ has: page.getByLabel(/^Add /) });
+    await expect(row).toBeVisible();
+    await expect(row.getByLabel(/^Add /)).toBeChecked();
+    await page.getByRole("button", { name: /Create 'add item' draft/ }).click();
+    await expect(page.getByText(/Draft created: open the Prices page/)).toBeVisible();
+  });
+});
+
 test.describe("tablet layout", () => {
   test.use({ viewport: { width: 820, height: 1180 } });
-  for (const tab of ["dashboard", "transactions", "reconciliation", "prices", "imports"]) {
+  for (const tab of ["dashboard", "transactions", "reconciliation", "prices", "imports", "ask", "margins"]) {
     test(`${tab} has no horizontal page scroll on a tablet`, async ({ page }) => {
       await page.goto(`/#${tab}`);
       await expect(page.locator(".spinner")).toHaveCount(0);          // the live stream never goes idle, so wait for loading to finish instead

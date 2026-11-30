@@ -1681,6 +1681,109 @@
     }
    }
   },
+  "/api/invoices/{did}/new-items": {
+   "get": {
+    "summary": "Invoice New Items",
+    "description": "Bonus: proposed description, department and tax group for invoice lines that matched nothing in the price list.",
+    "operationId": "invoice_new_items_api_invoices__did__new_items_get",
+    "parameters": [
+     {
+      "name": "did",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Did"
+      }
+     },
+     {
+      "name": "target",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "default": "0.35",
+       "title": "Target"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/invoices/{did}/new-item-drafts": {
+   "post": {
+    "summary": "Invoice New Item Drafts",
+    "description": "The reviewed suggestions become an 'add' draft in the price-change flow (module 4).",
+    "operationId": "invoice_new_item_drafts_api_invoices__did__new_item_drafts_post",
+    "parameters": [
+     {
+      "name": "did",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Did"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewItemsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/purchases": {
    "get": {
     "summary": "Purchases",
@@ -1691,6 +1794,261 @@
       "content": {
        "application/json": {
         "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/export/reconciliation.csv": {
+   "get": {
+    "summary": "Export Reconciliation",
+    "operationId": "export_reconciliation_api_export_reconciliation_csv_get",
+    "parameters": [
+     {
+      "name": "store",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Store"
+      }
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date",
+       "title": "Date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/margins/monthly": {
+   "get": {
+    "summary": "Monthly Margin",
+    "operationId": "monthly_margin_api_margins_monthly_get",
+    "parameters": [
+     {
+      "name": "month",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Month"
+      }
+     },
+     {
+      "name": "store",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Store"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ask": {
+   "post": {
+    "summary": "Ask Stores",
+    "operationId": "ask_stores_api_ask_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "summary": "Login",
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "summary": "Logout",
+    "operationId": "logout_api_auth_logout_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "summary": "Me",
+    "description": "The web app asks this first: whether login is required, and who is signed in.",
+    "operationId": "me_api_auth_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/users": {
+   "get": {
+    "summary": "Users List",
+    "operationId": "users_list_api_users_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Users Create",
+    "operationId": "users_create_api_users_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UserIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
        }
       }
      }
@@ -1757,6 +2115,19 @@
  },
  "components": {
   "schemas": {
+   "AskIn": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "title": "Question"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "AskIn"
+   },
    "Body_invoice_upload_api_invoices_upload_post": {
     "properties": {
      "file": {
@@ -2112,6 +2483,100 @@
     "type": "object",
     "title": "ItemPatch"
    },
+   "LoginIn": {
+    "properties": {
+     "username": {
+      "type": "string",
+      "title": "Username"
+     },
+     "password": {
+      "type": "string",
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "username",
+     "password"
+    ],
+    "title": "LoginIn"
+   },
+   "NewItemIn": {
+    "properties": {
+     "item_code": {
+      "type": "string",
+      "title": "Item Code"
+     },
+     "variant": {
+      "type": "string",
+      "title": "Variant",
+      "default": "000"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "dept_code": {
+      "type": "string",
+      "title": "Dept Code"
+     },
+     "tax_group": {
+      "type": "string",
+      "title": "Tax Group"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Price"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit",
+      "default": "EA"
+     },
+     "containers": {
+      "type": "integer",
+      "title": "Containers",
+      "default": 0
+     },
+     "min_age": {
+      "type": "integer",
+      "title": "Min Age",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "item_code",
+     "description",
+     "dept_code",
+     "tax_group",
+     "price"
+    ],
+    "title": "NewItemIn"
+   },
+   "NewItemsIn": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/NewItemIn"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "NewItemsIn"
+   },
    "PaymentIn": {
     "properties": {
      "paid_on": {
@@ -2180,6 +2645,48 @@
     },
     "type": "object",
     "title": "PriceDraftIn"
+   },
+   "UserIn": {
+    "properties": {
+     "username": {
+      "type": "string",
+      "title": "Username"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "stores": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Stores",
+      "default": []
+     },
+     "password": {
+      "type": "string",
+      "title": "Password"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "username",
+     "role",
+     "password"
+    ],
+    "title": "UserIn"
    },
    "ValidationError": {
     "properties": {

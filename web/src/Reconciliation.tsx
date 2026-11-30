@@ -13,7 +13,7 @@ export default function Reconciliation({ store, date, setDate, setStore, openTxn
       <div className="row">{cal.data?.map(c => <button key={c.store + c.date} className={(c.store === store && c.date === date ? "" : "ghost") + " sm"} onClick={() => { setStore(c.store); setDate(c.date); }} title={`${c.store} ${c.date}: ${c.status}`}>
         {c.store.slice(2)} · {c.date.slice(5)} <Badge kind={statusKind(c.status)}>{c.status === "Review required" ? "review" : c.status.toLowerCase()}</Badge></button>)}</div></State></Card>
     <State loading={loading} error={error}>{data && <>
-      <div className="row"><h2>{data.store} · {data.date}</h2><Badge kind={statusKind(data.status)}>{data.status}</Badge></div>
+      <div className="row"><h2>{data.store} · {data.date}</h2><Badge kind={statusKind(data.status)}>{data.status}</Badge><span className="spacer" /><a className="btn ghost" href={`/api/export/reconciliation.csv?store=${data.store}&date=${data.date}`} download>Export CSV</a></div>
       {data.note && <div className="banner">{data.note}</div>}
       <Card title="Cash by shift: expected vs counted"><div className="scroll"><table><thead><tr><th>Shift</th><th className="r">Opening float</th><th className="r">+ Cash taken</th><th className="r">− Cash drops</th><th className="r">Expected</th><th className="r">Counted (hub)</th><th className="r">Difference</th><th>Status</th></tr></thead>
         <tbody>{data.shifts.map((s: any) => <tr key={s.shift}><td>{s.shift}</td><td className="r">{money(s.opening_float)}</td><td className="r">{money(s.cash_taken)}</td><td className="r">{money(s.cash_drops)}</td><td className="r">{money(s.expected_cash)}</td><td className="r">{money(s.counted_cash)}</td>

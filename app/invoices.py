@@ -87,10 +87,6 @@ def analyze(extraction: dict, store: str | None) -> dict:
     return {"issues": [x.to_dict() for x in issues], "matches": matches, "totals": {k: str(v) for k, v in t.items()}}
 
 
-def _row(r):
-    return r
-
-
 def create_from_upload(filename: str, data: bytes, store: str | None = None, provider=None) -> dict:
     ext = Path(filename).suffix.lower()
     if ext not in MIME:
@@ -197,3 +193,33 @@ def price_drafts(did: int, target: Decimal, lines: list[int] | None) -> dict | N
 def list_purchases():
     with db.tx() as c:
         return c.execute("SELECT id,store_id,supplier,invoice_no,invoice_date,subtotal,fees,discounts,total,printed_total,validation->'overridden' overridden FROM purchases ORDER BY id DESC").fetchall()
+
+
+def new_item_suggestions(did: int, target: Decimal) -> list[dict]:
+    """Suggestions for every line of the invoice that did not match a price-list item."""
+    from .ai.newitem import suggest
+    d = get_draft(did)
+    if not d or not d["store_id"]:
+        raise ValueError("choose the store first")
+    a = analyze(d["extraction"], d["store_id"])
+    with db.tx() as c:
+        items = c.execute("SELECT code,variant,description,dept_code,tax_group,price FROM items WHERE store_id=%s AND active", (d["store_id"],)).fetchall()
+        defaults = {r["code"]: r["default_tax_group"] for r in c.execute("SELECT code,default_tax_group FROM departments")}
+    out = []
+    for i, (l, m) in enumerate(zip(d["extraction"]["lines"], a["matches"])):
+        if m["status"] != "new":
+            continue
+        s = suggest(l, m["unit_cost"], items, defaults, target, prices.round_price)
+        out.append({"line": i, "invoice_description": l["description"], "unit_cost": m["unit_cost"], **s})
+    return out
+
+
+def new_item_draft(did: int, chosen: list[dict]) -> dict | None:
+    """Reviewed suggestions -> one 'add' draft for the invoice's store (module 4 validates it against the hub's rules)."""
+    d = get_draft(did)
+    if not d or not d["store_id"] or not chosen:
+        return None
+    its = [{"action": "add", "code": c["item_code"], "variant": c.get("variant") or "000", "new_price": Decimal(str(c["price"])), "description": c["description"],
+            "dept_code": c["dept_code"], "tax_group": c["tax_group"], "min_age": int(c.get("min_age") or 0), "unit": c.get("unit") or "EA",
+            "containers": int(c.get("containers") or 0)} for c in chosen]
+    return prices.create_draft(d["store_id"], its, f"New items from invoice {d['extraction']['invoice_no']}")

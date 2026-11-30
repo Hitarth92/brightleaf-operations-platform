@@ -22,3 +22,7 @@ POLL_SECONDS = float(os.environ.get("POLL_SECONDS", "2"))
 
 INVOICES_DIR = _path("INVOICES_DIR", "../data_package/invoices")
 UPLOAD_DIR = _path("UPLOAD_DIR", "./runtime/uploads")
+
+# Login with roles. Off by default so the demo and the tests run without credentials; set AUTH_ENABLED=true to require login.
+AUTH_ENABLED = os.environ.get("AUTH_ENABLED", "false").lower() in ("1", "true", "yes")
+SESSION_HOURS = int(os.environ.get("SESSION_HOURS", "12"))

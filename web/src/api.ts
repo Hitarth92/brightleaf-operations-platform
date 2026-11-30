@@ -5,6 +5,7 @@ export async function api<T = any>(path: string, opts: RequestInit & { json?: un
   const init: RequestInit = { ...rest };
   if (json !== undefined) { init.method = init.method ?? "POST"; init.headers = { "Content-Type": "application/json" }; init.body = JSON.stringify(json); }
   const r = await fetch(path, init);
+  if (r.status === 401 && !path.startsWith("/api/auth/")) window.dispatchEvent(new Event("bl-signed-out"));
   if (!r.ok) {
     let msg = r.statusText;
     try { const b = await r.json(); msg = typeof b.detail === "string" ? b.detail : JSON.stringify(b.detail ?? b); } catch { /* keep status text */ }

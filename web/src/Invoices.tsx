@@ -2,6 +2,27 @@ import { useEffect, useState } from "react";
 import { api, money, useFetch } from "./api";
 import { Badge, Card, State, rowProps, statusKind } from "./ui";
 
+function NewItems({ id, target, busy, run }: { id: number; target: string; busy: boolean; run: (f: () => Promise<any>, ok?: string) => Promise<any> }) {
+  const [sug, setSug] = useState<any[] | null>(null); const [pick, setPick] = useState<Record<number, boolean>>({});
+  const load = () => run(async () => { const s = await api<any[]>(`/api/invoices/${id}/new-items?target=${target}`); setSug(s); setPick(Object.fromEntries(s.map(x => [x.line, x.can_add]))); });
+  const edit = (line: number, k: string, v: string) => setSug(sug!.map(x => x.line === line ? { ...x, [k]: v } : x));
+  const chosen = (sug ?? []).filter(x => pick[x.line]);
+  const bad = chosen.filter(x => x.description.length > 24 || !x.item_code || !x.dept_code || !x.tax_group || !/^\d+\.\d{2}$/.test(String(x.price)));
+  return <Card title="New items: suggestions for review"><div className="row"><button disabled={busy} onClick={load}>Suggest details for new items</button>
+    <span className="muted">Department and tax group come from the most similar items on your price list; check them before adding.</span></div>
+    {sug && sug.length === 0 && <div className="muted mt">Every line matched an item on the price list.</div>}
+    {sug && sug.length > 0 && <><div className="scroll"><table><thead><tr><th></th><th>Invoice line</th><th>Code</th><th>Description (max 24)</th><th>Dept</th><th>Tax</th><th className="r">Price</th><th>Based on</th></tr></thead>
+      <tbody>{sug.map(x => <tr key={x.line}><td><input type="checkbox" aria-label={`Add ${x.invoice_description}`} checked={!!pick[x.line]} disabled={!x.item_code} onChange={e => setPick({ ...pick, [x.line]: e.target.checked })} /></td>
+        <td>{x.invoice_description}{x.missing.length > 0 && <div className="expl">missing: {x.missing.join(", ")}</div>}</td>
+        <td><input className="mono" style={{ width: 120 }} value={x.item_code ?? ""} onChange={e => edit(x.line, "item_code", e.target.value)} /></td>
+        <td><input style={{ width: 190 }} value={x.description} maxLength={40} onChange={e => edit(x.line, "description", e.target.value)} />{x.description.length > 24 && <div className="expl">{x.description.length} characters: the hub allows 24</div>}</td>
+        <td><input style={{ width: 48 }} value={x.dept_code ?? ""} onChange={e => edit(x.line, "dept_code", e.target.value)} /></td><td><input style={{ width: 48 }} value={x.tax_group ?? ""} onChange={e => edit(x.line, "tax_group", e.target.value)} /></td>
+        <td className="r"><input style={{ width: 70, textAlign: "right" }} value={x.price ?? ""} onChange={e => edit(x.line, "price", e.target.value)} /></td>
+        <td className="muted">{x.basis.slice(0, 2).join("; ") || "no similar item found"}</td></tr>)}</tbody></table></div>
+      <div className="row mt"><button disabled={busy || chosen.length === 0 || bad.length > 0} onClick={() => run(async () => { await api(`/api/invoices/${id}/new-item-drafts`, { json: { items: chosen.map(x => ({ item_code: x.item_code, variant: x.variant, description: x.description, dept_code: x.dept_code, tax_group: x.tax_group, price: x.price, unit: x.unit, containers: x.containers, min_age: x.min_age })) } }); }, "Draft created: open the Prices page to review it and send it to the hub.")}>Create 'add item' draft ({chosen.length})</button>
+        {bad.length > 0 && <span className="muted">{bad.length} selected row(s) are incomplete.</span>}</div></>}</Card>;
+}
+
 function Review({ id, onBack }: { id: number; onBack: () => void }) {
   const { data, loading, error, reload } = useFetch<any>(`/api/invoices/${id}`, [id]);
   const [ex, setEx] = useState<any>(null); const [store, setStore] = useState<string>("");
@@ -56,6 +77,7 @@ function Review({ id, onBack }: { id: number; onBack: () => void }) {
       {mar && <><div className="scroll"><table><thead><tr><th>Item</th><th className="r">Unit cost</th><th className="r">Price now</th><th className="r">Margin now</th><th className="r">Suggested price</th><th className="r">Margin then</th></tr></thead>
         <tbody>{mar.map(r => <tr key={r.line}><td>{r.description}</td><td className="r">{r.unit_cost}</td><td className="r">{money(r.current_price)}</td><td className="r">{r.margin_pct}%</td><td className="r">{r.needs_change ? <b>{money(r.suggested_price)}</b> : <span className="muted">no change needed</span>}</td><td className="r">{r.needs_change ? `${r.suggested_margin_pct}%` : ""}</td></tr>)}</tbody></table></div>
         <div className="row mt"><button disabled={busy || !mar.some(r => r.needs_change)} onClick={() => run(async () => { await api(`/api/invoices/${id}/price-drafts`, { json: { target } }); }, "Draft price change created: open the Prices page to review and send it to the hub.")}>Create price change draft</button></div></>}</Card>}
+    {data.store_id && ex.lines.length > 0 && <NewItems id={id} target={target} busy={busy} run={run} />}
   </div>;
 }
 

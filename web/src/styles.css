@@ -63,3 +63,9 @@ nav button[aria-current=page]{background:var(--brand2);color:var(--brand);font-w
 tbody tr:last-child td{border-bottom:0}
 .kpis{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 ::placeholder{color:var(--muted);opacity:1}
+
+/* login, link-styled buttons */
+.login{display:grid;place-items:center;min-height:100vh;padding:var(--s4)}
+.login form{display:grid;gap:var(--s3);width:min(380px,100%);padding:var(--s5)}
+.login label{display:grid;gap:var(--s1)}
+a.btn{display:inline-block;border-radius:var(--r);padding:7px 15px;text-decoration:none;border:1px solid var(--brand);color:var(--brand)}a.btn:hover{background:var(--brand2)}

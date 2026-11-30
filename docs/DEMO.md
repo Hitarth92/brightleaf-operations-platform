@@ -17,4 +17,8 @@ Setup once: follow the README, then in three terminals from the project root:
 | 6 | Invoice extracted, corrected, saved, margins | **Invoices**, pick `CascadeBeverage_CBC-55190.pdf`. The check panel flags that the printed total is 10.00 higher than its parts. Correct the printed total to 333.60, **Re-check**, **Save as purchase**. Show the new-item flag for Ginger Beer, then **Show margins** and **Create price change draft**. With a vision key configured, repeat with `GreenlineSupply_GHS-30418.jpg` (handwritten 4 to 3 correction is flagged). |
 | 7 | Loss-prevention summary (5C) | **Loss prevention**, `BL01 · 10-11`: the ranked findings for staff 204, each with evidence links that open the transactions. Mention that code detects and a model (when configured) only words it, and that every number it writes is checked. |
 
+| bonus | Ask (5B), margins, export, new items | **Ask**: "Which staff member had the most voids in October?" (answer, result table and query are shown); "What is the weather?" is declined. **Margins** after saving an invoice. **Reconciliation** > Export CSV. On an invoice: **Suggest details for new items**. |
+
+The recorded version of this script is `docs/demo/brightleaf_demo.mp4` (`cd web && node demo-video.mjs` re-records it on a throwaway stack).
+
 Extra things worth showing if time allows: **Accounts** (read-only against the hub, E410, local payments, statement), **Imports** (every file with accepted / duplicate / flagged counts).

@@ -10,4 +10,6 @@
 
 **Hardest problem.** Telling a counting error from a defect in the hub's own summary from missing data; the package has all three. Every figure is recomputed independently, the hub's summary is checked against itself, differences are explained with evidence (a voided line counted as a sale, a gift card load booked as a department sale), and "Review required" is used only when transactions are provably missing.
 
-**Next.** supplier alias memory; versioned re-sent summaries; login and per-store roles; ask-your-stores (5B); CSV export. (Docker Compose is now included: `docker compose up --build`.)
+**Also built.** Ask-your-stores (5B: six validated query tools, the model only picks one, the query is shown), login with owner/manager/staff roles and per-store access, CSV export, monthly gross margin by department from invoice costs, new-item suggestions, Docker Compose (checked with podman). 95 backend and 31 browser tests.
+
+**Next.** supplier alias memory; versioned re-sent summaries; password reset and per-user multi-store access; Excel export; a live check of the model planner for 5B.
