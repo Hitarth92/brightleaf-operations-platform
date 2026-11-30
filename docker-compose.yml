@@ -1,6 +1,7 @@
 # One command: docker compose up --build   ->  http://localhost:8100
 # Expects the provided data package next to this folder (../data_package); override with DATA_PACKAGE=/path.
 # AI settings are read from .env if present (AI_PROVIDER, GEMINI_API_KEY, ANTHROPIC_API_KEY); defaults to the offline reader.
+# Other knobs: PORT (default 8100), DAY_SECONDS (replay speed, default 20), DATA_PACKAGE (path to the data package).
 services:
   db:
     image: postgres:16
@@ -18,10 +19,15 @@ services:
     build: .
     depends_on:
       db: {condition: service_healthy}
-    env_file:
-      - path: .env
-        required: false
     environment:
+      # Compose reads .env (if present) for these ${...} values; works on every Compose version, nothing is required.
+      AI_PROVIDER: ${AI_PROVIDER:-local}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      AUTH_ENABLED: ${AUTH_ENABLED:-false}
+      POLL_SECONDS: ${POLL_SECONDS:-2}
       DATABASE_URL: postgresql://brightleaf:brightleaf@db:5432/brightleaf
       HUB_OUTBOX: /hub/outbox
       HUB_INBOX: /hub/inbox
@@ -29,7 +35,8 @@ services:
       BUSINESS_ACCOUNTS_CSV: /data/business_accounts.csv
       INVOICES_DIR: /data/invoices
       UPLOAD_DIR: /uploads
-    ports: ["8100:8100"]
+    ports: ["${PORT:-8100}:8100"]
+    security_opt: ["label=disable"]   # lets the container read the bind-mounted data package on SELinux hosts (Fedora/RHEL); ignored elsewhere
     volumes:
       - hub:/hub
       - uploads:/uploads
@@ -38,6 +45,7 @@ services:
   # The hub simulator is separate: it keeps running if the platform is stopped (docker compose stop platform).
   simulator:
     build: .
+    security_opt: ["label=disable"]
     command: >
       python simulator/hub_sim.py run --source /data/outbox --outbox /hub/outbox --inbox /hub/inbox
       --state /hub/sim_state.json --log /hub/simulator.log --day-seconds ${DAY_SECONDS:-20}
